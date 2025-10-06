@@ -5,12 +5,20 @@ import com.fasterxml.jackson.databind.DeserializationFeature;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.context.annotation.Bean;
+import org.springframework.ai.tool.ToolCallbackProvider;
+import org.springframework.ai.tool.method.MethodToolCallbackProvider;
+import com.unicorn.store.service.UnicornService;
 
 @SpringBootApplication
 public class StoreApplication {
 
 	public static void main(String[] args) {
 		SpringApplication.run(StoreApplication.class, args);
+	}
+
+	@Bean
+	public ToolCallbackProvider unicornTools(UnicornService unicornService) {
+		return MethodToolCallbackProvider.builder().toolObjects(unicornService).build();
 	}
 
 	@Bean

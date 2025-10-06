@@ -13,6 +13,7 @@ import java.util.UUID;
 import java.util.List;
 import java.util.stream.Collectors;
 import java.util.stream.StreamSupport;
+import org.springframework.ai.tool.annotation.Tool;
 
 @Service
 public class UnicornService {
@@ -40,13 +41,15 @@ public class UnicornService {
         return savedUnicorn;
     }
 
-    public List<Unicorn> getAllUnicorns() {
+    @Tool(description = "Get a list of all unicorns in the unicorn store")
+    public List<Unicorn> getAllUnicorns(String... parameters) {
         logger.debug("Retrieving all unicorns");
         return StreamSupport
                 .stream(unicornRepository.findAll().spliterator(), false)
                 .collect(Collectors.toList());
     }
 
+    @Tool(description = "Create a new unicorn in the unicorn store.")
     @Transactional
     public List<Unicorn> createUnicorns(List<Unicorn> unicorns) {
         return unicorns.stream()
